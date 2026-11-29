@@ -19,7 +19,7 @@
     let
       system = "x86_64-linux";
 
-      mkHost = hostFile:
+      mkHost = hostFile: hostColor:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
             inherit system;
@@ -27,6 +27,7 @@
 
       extraSpecialArgs = {
         inherit nixgl;
+        inherit hostColor;
       };
 
           modules = [
@@ -36,7 +37,7 @@
     in
     {
       homeConfigurations = {
-        laptop = mkHost ./hosts/laptop.nix;
+        laptop = mkHost ./hosts/laptop.nix "#8be9fd";
       };
     };
 }
