@@ -12,6 +12,11 @@
 
   targets.genericLinux.enable = true;
 
+  programs.starship.settings = {
+    hostname.style = "bold fg:#8be9fd";
+    character.success_symbol = "[❯](bold fg:#8be9fd)";
+  };
+
   targets.genericLinux.nixGL = {
     packages = nixgl.packages;
     defaultWrapper = "mesa";
