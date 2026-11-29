@@ -8,9 +8,14 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixgl = {
+      url = "github:nix-community/nixGL";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, ... }:
+  outputs = { nixpkgs, home-manager, nixgl, ... }:
     let
       system = "x86_64-linux";
 
@@ -19,6 +24,10 @@
           pkgs = import nixpkgs {
             inherit system;
           };
+
+      extraSpecialArgs = {
+        inherit nixgl;
+      };
 
           modules = [
             hostFile

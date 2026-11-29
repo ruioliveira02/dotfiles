@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ nixgl, ... }:
 
 {
   imports = [
@@ -11,4 +11,9 @@
   home.homeDirectory = "/home/ruioliveira";
 
   targets.genericLinux.enable = true;
+
+  targets.genericLinux.nixGL = {
+    packages = nixgl.packages;
+    defaultWrapper = "mesa";
+  };
 }

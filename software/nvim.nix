@@ -1,11 +1,7 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
-  programs.neovim = 
-  let
-    toLua = str: "lua << EOF\n${str}\nEOF\n";
-  in
-  {
+  programs.neovim = {
     enable = true;
 
     vimAlias = true;
