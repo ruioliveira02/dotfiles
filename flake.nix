@@ -19,6 +19,8 @@
     let
       system = "x86_64-linux";
 
+      pkgs = import nixpkgs { inherit system; };
+
       mkHome = homeFile: homeColor:
         home-manager.lib.homeManagerConfiguration {
           pkgs = import nixpkgs {
@@ -38,6 +40,10 @@
     {
       homeConfigurations = {
         laptop = mkHome ./homes/laptop.nix "#8be9fd";
+      };
+
+      devShells.${system} = {
+        latex = import ./shells/latex.nix { inherit pkgs; };
       };
     };
 }
