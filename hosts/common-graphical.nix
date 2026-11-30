@@ -3,6 +3,7 @@
 {
   imports = [
     ../software/kitty.nix
+    ../software/ssh.nix
   ];
 
   home.packages = with pkgs; [
