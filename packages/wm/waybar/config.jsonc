@@ -17,7 +17,8 @@
     "pulseaudio",
     "network",
     "battery",
-    "tray"
+    "tray",
+    "custom/keyboard"
   ],
 
   "clock": {
@@ -25,17 +26,49 @@
   },
 
   "pulseaudio": {
-    "format": "VOL {volume}%"
+    "format": "󰕾 {volume}%",
+    "format-muted": "󰖁 Muted",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
   },
 
   "network": {
-    "format-wifi": "Wi-Fi {signalStrength}%",
-    "format-ethernet": "Ethernet",
-    "format-disconnected": "Disconnected"
+    "format-wifi": "󰤨 {signalStrength}%",
+    "format-ethernet": "󰈀 Ethernet",
+    "format-disconnected": "󰤭 Offline",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+    "tooltip-format-ethernet": "{ifname}"
   },
 
   "battery": {
-    "format": "{capacity}%"
+    "interval": 10,
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰂄 {capacity}%",
+    "format-icons": [
+      "󰂎",
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "tooltip-format": "{capacity}% — {timeTo}"
+  },
+
+  "custom/keyboard": {
+    "exec": "~/.config/waybar/scripts/keyboard-layout.sh",
+    "interval": 1,
+    "on-click": "~/.config/waybar/scripts/toggle-keyboard-layout.sh",
+    "return-type": "json"
   }
 }
-

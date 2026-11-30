@@ -1,7 +1,8 @@
 input {
     keyboard {
         xkb {
-            layout "pt"
+            layout "pt,us"
+            options "grp:win_space_toggle"
         }
     }
 }
@@ -14,6 +15,7 @@ binds {
     Super+D { spawn "fuzzel"; }
     Super+Shift+Q { close-window; }
     Super+Shift+E { quit; }
+    Super+Space { switch-layout "next"; }
 }
 
 layout {
