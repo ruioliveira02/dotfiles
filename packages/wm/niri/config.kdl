@@ -1,0 +1,23 @@
+input {
+    keyboard {
+        xkb {
+            layout "pt"
+        }
+    }
+}
+
+spawn-at-startup "waybar"
+spawn-at-startup "swaybg" "-i" "/home/ruioliveira/.config/wallpapers/wallpaper.jpg" "-m" "fill"
+
+binds {
+    Super+Return { spawn "kitty"; }
+    Super+D { spawn "fuzzel"; }
+    Super+Shift+Q { close-window; }
+    Super+Shift+E { quit; }
+}
+
+layout {
+    gaps 8
+}
+
+prefer-no-csd

@@ -1,4 +1,4 @@
-{ config, pkgs, hostColor, ... }:
+{ config, pkgs, homeColor, ... }:
 
 {
   programs.zsh = {
@@ -61,7 +61,7 @@
           ssh_only = false;
           trim_at = "";
           format = "[$hostname]($style) ";
-          style = "bold fg:${hostColor}";
+          style = "bold fg:${homeColor}";
         };
 
         directory = {
@@ -70,7 +70,7 @@
         };
 
         character = {
-          success_symbol = "[❯](bold fg:${hostColor})";
+          success_symbol = "[❯](bold fg:${homeColor})";
           error_symbol = "[✖](bold red)";
         };
 

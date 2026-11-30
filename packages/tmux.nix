@@ -1,4 +1,4 @@
-{ pkgs, hostColor, ... }:
+{ pkgs, homeColor, ... }:
 
 {
   programs.tmux = {
@@ -38,18 +38,18 @@
       set -g status-right-length 80
 
       set -g status-style "bg=default,fg=white"
-      set -g status-left "#[bold,fg=${hostColor}] #H #[default] "
+      set -g status-left "#[bold,fg=${homeColor}] #H #[default] "
       set -g status-right "#[fg=cyan] %H:%M #[default]"
 
       # Window appearance
-      set -g window-status-current-style "bold,fg=${hostColor}"
+      set -g window-status-current-style "bold,fg=${homeColor}"
       set -g window-status-style "fg=brightblack"
       set -g window-status-format " #I:#W "
       set -g window-status-current-format " #I:#W "
 
       # Pane borders
       set -g pane-border-style "fg=brightblack"
-      set -g pane-active-border-style "fg=${hostColor}"
+      set -g pane-active-border-style "fg=${homeColor}"
 
       # Focus events
       set -g focus-events on
