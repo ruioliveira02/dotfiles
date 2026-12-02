@@ -9,13 +9,24 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     nixgl = {
       url = "github:nix-community/nixGL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { nixpkgs, home-manager, nixgl, ... }:
+  outputs = { nixpkgs, home-manager, plasma-manager, nixgl, lanzaboote, ... }:
     let
       system = "x86_64-linux";
 
@@ -36,8 +47,40 @@
             homeFile
           ];
         };
+      
+      mkHost = hostFile: homeFile: color: 
+       nixpkgs.lib.nixosSystem {
+         inherit system;
+
+         modules = [
+           lanzaboote.nixosModules.lanzaboote
+           home-manager.nixosModules.home-manager
+           hostFile
+
+           {
+             home-manager = {
+               useGlobalPkgs = true;
+               useUserPackages = true;
+
+               extraSpecialArgs = {
+                 homeColor = color;
+               };
+
+               users.ruioliveira = {
+                  imports = [
+                    plasma-manager.homeModules.plasma-manager
+                    homeFile
+                  ];
+               };
+             };
+           }
+         ];
+       };
     in
     {
+      nixosConfigurations = {
+        desktop = mkHost ./hosts/desktop ./homes/desktop.nix "#bd93f9";
+      }; 
       homeConfigurations = {
         laptop = mkHome ./homes/laptop.nix "#8be9fd";
       };

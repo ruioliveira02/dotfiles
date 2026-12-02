@@ -41,6 +41,10 @@
     '';
   };
 
+  home.shell = {
+    enableZshIntegration = true;
+  };
+
   programs = {
     zoxide = {
       enable = true;

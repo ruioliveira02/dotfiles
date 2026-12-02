@@ -1,0 +1,118 @@
+{ lib, pkgs, ... }:
+
+{
+  imports = [
+    ./hardware-configuration.nix
+  ];
+
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.lanzaboote = {
+     enable = true;
+     pkiBundle = "/var/lib/sbctl";
+
+     configurationLimit = 4;
+
+     measuredBoot = {
+       enable = true;
+       pcrs = [ 0 4 7 ];
+
+       autoCryptenroll = {
+         enable = true;
+         device = "/dev/disk/by-uuid/649edc04-6f94-45ac-8c25-fc663274dcad";
+         autoReboot = false;
+       };
+     };
+  };
+  boot.initrd.systemd.enable = true;
+  boot.initrd.systemd.tpm2.enable = true;
+
+
+  services.desktopManager.plasma6.enable = true;
+
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+
+   # Use latest kernel.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  time.timeZone = "Europe/Lisbon";
+
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "pt_PT.UTF-8";
+    LC_IDENTIFICATION = "pt_PT.UTF-8";
+    LC_MEASUREMENT = "pt_PT.UTF-8";
+    LC_MONETARY = "pt_PT.UTF-8";
+    LC_NAME = "pt_PT.UTF-8";
+    LC_NUMERIC = "en_US.UTF-8";
+    LC_PAPER = "pt_PT.UTF-8";
+    LC_TELEPHONE = "pt_PT.UTF-8";
+    LC_TIME = "pt_PT.UTF-8";
+  };
+
+  console = {
+     font = "Lat2-Terminus16";
+     useXkbConfig = true; # use xkb.options in tty.
+  };
+
+  services.printing.enable = true;
+
+  users.users.ruioliveira = {
+     isNormalUser = true;
+     extraGroups = [ "wheel" "networkmanager" ];
+     initialPassword = "password";
+  };
+
+
+  # Use Wayland by default
+  services.displayManager.defaultSession = "plasma";
+  hardware.graphics.enable = true;
+  services.xserver.enable = false;
+
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    kmahjongg
+    kmines
+    konversation
+    discover
+    kmail
+    ksudoku
+    ktorrent
+  ];
+
+  environment.systemPackages = with pkgs; [
+    kdePackages.dolphin
+    kdePackages.konsole
+    kdePackages.ark
+    firefox
+    vim
+    sbctl
+  ];
+
+  networking.networkmanager.enable = true;
+  networking.hostName = "ruioliveira-desktop";
+  networking.firewall.enable = true;
+
+  security.rtkit.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+
+  programs.ssh = {
+    startAgent = true;
+    enableAskPassword = true;
+    askPassword = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+  };
+
+  environment.sessionVariables.SSH_ASKPASS_REQUIRE = "prefer";
+
+  security.pam.services.sddm.kwallet.enable = true;
+
+  system.stateVersion = "26.05";
+}
