@@ -2,15 +2,18 @@
   programs.git = {
     enable = true;
 
-    userName = "Rui Oliveira";
-    userEmail = "rpoliveira02@gmail.com";
 
-    extraConfig = {
+    settings = {
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
       fetch.prune = true;
       core.editor = "nvim";
+
+      user = {
+        name = "Rui Oliveira";
+        email = "rpoliveira02@gmail.com";
+      };
     };
 
     signing = {

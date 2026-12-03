@@ -18,6 +18,12 @@
         height = 44;
 
         widgets = [
+          {
+            kickoff = {
+              icon = "nix-snowflake-white";
+              sortAlphabetically = true;
+            };
+          }
           "org.kde.plasma.pager"
           "org.kde.plasma.icontasks"
           "org.kde.plasma.systemtray"
@@ -37,5 +43,11 @@
     kdePackages.kcalc
     kdePackages.kwalletmanager
     kdePackages.ksshaskpass
+    kdePackages.plasma-workspace
+    kdePackages.breeze
+    kdePackages.plasma-integration
+    kdePackages.kde-cli-tools
   ];
+
+  home.file.".face.icon".source = ./pictures/me.jpg;
 }

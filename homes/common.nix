@@ -9,5 +9,6 @@
     ../packages/tmux.nix
     ../packages/ai.nix
     ../packages/git.nix
+    ../packages/htop.nix
   ];
 }

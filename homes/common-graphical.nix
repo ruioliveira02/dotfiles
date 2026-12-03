@@ -4,12 +4,28 @@
   imports = [
     ../packages/kitty.nix
     ../packages/ssh.nix
-    ../packages/wm/wm.nix
+    ../packages/autenticacao_gov.nix
+    ../packages/firefox.nix
   ];
 
   home.packages = with pkgs; [
-    mattermost-desktop
     maple-mono.NF-unhinted
+
+    # Communication
+    mattermost-desktop
     thunderbird
+    slack
+    discord
+
+    # Productivity / Generic
+    libreoffice-qt
+    gimp
+    vlc
+
+    # Academia
+    zotero
+    obsidian
+
+    home-manager
   ];
 }

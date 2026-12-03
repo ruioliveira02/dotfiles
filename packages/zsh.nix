@@ -1,4 +1,4 @@
-{ config, pkgs, homeColor, ... }:
+{ config, homeColor, ... }:
 
 {
   programs.zsh = {

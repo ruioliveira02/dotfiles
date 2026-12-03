@@ -20,13 +20,18 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixgl = {
       url = "github:nix-community/nixGL";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { nixpkgs, home-manager, plasma-manager, nixgl, lanzaboote, ... }:
+  outputs = { nixpkgs, home-manager, plasma-manager, nur, nixgl, lanzaboote, ... }:
     let
       system = "x86_64-linux";
 
@@ -58,6 +63,9 @@
            hostFile
 
            {
+             nixpkgs.overlays = [
+               nur.overlays.default
+             ];
              home-manager = {
                useGlobalPkgs = true;
                useUserPackages = true;
@@ -83,6 +91,7 @@
       }; 
       homeConfigurations = {
         laptop = mkHome ./homes/laptop.nix "#8be9fd";
+        desktop = mkHome ./homes/desktop.nix "#bd93f9";
       };
 
       devShells.${system} = {

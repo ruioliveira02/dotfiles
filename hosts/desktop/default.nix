@@ -1,6 +1,12 @@
 { lib, pkgs, ... }:
 
 {
+  nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = [
+    "nix-command" 
+    "flakes"
+  ];
+
   imports = [
     ./hardware-configuration.nix
   ];
@@ -27,12 +33,28 @@
   boot.initrd.systemd.enable = true;
   boot.initrd.systemd.tpm2.enable = true;
 
+  boot.kernelParams = [
+    "quiet"
+    "splash"
+    "rd.udev.log_level=3"
+    "rd.systemd.show_status=auto"
+  ];
+
+  #boot.initrd.verbose = false;
+  #boot.consoleLogLevel = 3;
+
+  #boot.plymouth = {
+  #  enable = true;
+  #  theme = "bgrt";
+  #};
+
 
   services.desktopManager.plasma6.enable = true;
 
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
+    theme = "breeze";
   };
 
    # Use latest kernel.
@@ -45,6 +67,7 @@
     LC_ADDRESS = "pt_PT.UTF-8";
     LC_IDENTIFICATION = "pt_PT.UTF-8";
     LC_MEASUREMENT = "pt_PT.UTF-8";
+    LC_MESSAGES = "en_US.UTF-8";
     LC_MONETARY = "pt_PT.UTF-8";
     LC_NAME = "pt_PT.UTF-8";
     LC_NUMERIC = "en_US.UTF-8";
@@ -60,10 +83,14 @@
 
   services.printing.enable = true;
 
+  programs.zsh.enable = true;
+
   users.users.ruioliveira = {
+     description = "Rui Oliveira";
      isNormalUser = true;
      extraGroups = [ "wheel" "networkmanager" ];
      initialPassword = "password";
+     shell = pkgs.zsh;
   };
 
 
@@ -82,11 +109,16 @@
     ktorrent
   ];
 
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    GSK_RENDERER = "ngl";
+    GDK_BACKEND = "wayland,x11,*";
+  };
+
   environment.systemPackages = with pkgs; [
     kdePackages.dolphin
     kdePackages.konsole
     kdePackages.ark
-    firefox
     vim
     sbctl
   ];

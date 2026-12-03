@@ -4,7 +4,7 @@
 
     enableDefaultConfig = false;
 
-    matchBlocks = {
+    settings = {
       "*" = {
         serverAliveInterval = 60;
         serverAliveCountMax = 3;
