@@ -103,7 +103,6 @@
       texlab
       elixir-ls
       erlang-language-platform
-      haskell-language-server
       ocamlPackages.ocaml-lsp
       typescript-language-server
       nixfmt

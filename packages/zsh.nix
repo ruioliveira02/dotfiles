@@ -38,6 +38,8 @@
 
       # Keybindings
       bindkey -e
+
+      eval "$(direnv hook zsh)"
     '';
   };
 
@@ -80,6 +82,10 @@
 
         git_branch = {
           style = "bold purple";
+        };
+
+        nix_shell = {
+          format = "via ❄️ [$name](bold green) ";
         };
       };
     };

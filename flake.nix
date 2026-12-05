@@ -96,6 +96,8 @@
 
       devShells.${system} = {
         latex = import ./shells/latex.nix { inherit pkgs; };
+        haskell = import ./shells/haskell.nix { inherit pkgs; };
+        competitive = import ./shells/competitive.nix { inherit pkgs; };
       };
     };
 }

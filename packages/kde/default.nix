@@ -37,6 +37,12 @@
         value = 3;
       };
     };
+
+    shortcuts = {
+      "kitty.desktop" = {
+        "_launch" = "Meta+Return";
+      };
+    };
   };
 
   home.packages = with pkgs; [

@@ -22,8 +22,4 @@ pkgs.mkShell {
         ghostscript
         poppler-utils
   ];
-
-  shellHook = ''
-  echo "LaTeX development environment"
-  '';
 }

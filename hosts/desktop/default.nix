@@ -107,6 +107,7 @@
     kmail
     ksudoku
     ktorrent
+    konsole
   ];
 
   environment.sessionVariables = {
@@ -121,9 +122,21 @@
     kdePackages.ark
     vim
     sbctl
+    networkmanager-openvpn
+    openvpn
+    direnv
+    nix-direnv
   ];
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   networking.networkmanager.enable = true;
+  networking.networkmanager.plugins = with pkgs; [
+    networkmanager-openvpn
+  ];
   networking.hostName = "ruioliveira-desktop";
   networking.firewall.enable = true;
 
