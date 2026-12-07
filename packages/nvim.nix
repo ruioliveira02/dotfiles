@@ -223,7 +223,7 @@
         },
 
         files = {
-          fd_opts = "--type f --hidden --follow --exclude .git",
+          fd_opts = "--type f --hidden --follow --exclude .git --exclude .direnv",
         },
 
         grep = {

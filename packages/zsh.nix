@@ -87,6 +87,7 @@
         nix_shell = {
           format = "via ❄️ [$name](bold green) ";
         };
+        command_timeout = 10000;
       };
     };
 

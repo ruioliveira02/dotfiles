@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
@@ -48,14 +48,8 @@
   #  theme = "bgrt";
   #};
 
-
   services.desktopManager.plasma6.enable = true;
-
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-    theme = "breeze";
-  };
+  services.displayManager.plasma-login-manager.enable = true;
 
    # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -98,6 +92,19 @@
   services.displayManager.defaultSession = "plasma";
   hardware.graphics.enable = true;
   services.xserver.enable = false;
+
+  # Nvidia
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = false;
+    powerManagement.finegrained = false;
+
+    open = false;
+    nvidiaSettings = true;
+
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
 
   environment.plasma6.excludePackages = with pkgs.kdePackages; [
     kmahjongg
