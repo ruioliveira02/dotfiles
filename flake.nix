@@ -88,10 +88,10 @@
     {
       nixosConfigurations = {
         desktop = mkHost ./hosts/desktop ./homes/desktop.nix "#bd93f9";
+        laptop  = mkHost ./hosts/laptop ./homes/laptop.nix "#8be9fd";
       }; 
       homeConfigurations = {
-        laptop = mkHome ./homes/laptop.nix "#8be9fd";
-        desktop = mkHome ./homes/desktop.nix "#bd93f9";
+        cloud = mkHome ./homes/cloud.nix "#e38e39";
       };
 
       devShells.${system} = {

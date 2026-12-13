@@ -40,13 +40,13 @@
     "rd.systemd.show_status=auto"
   ];
 
-  #boot.initrd.verbose = false;
-  #boot.consoleLogLevel = 3;
+  boot.initrd.verbose = false;
+  boot.consoleLogLevel = 3;
 
-  #boot.plymouth = {
-  #  enable = true;
-  #  theme = "bgrt";
-  #};
+  boot.plymouth = {
+    enable = true;
+    theme = "bgrt";
+  };
 
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
@@ -72,7 +72,7 @@
 
   console = {
      font = "Lat2-Terminus16";
-     useXkbConfig = true; # use xkb.options in tty.
+     useXkbConfig = true; 
   };
 
   services.printing.enable = true;
@@ -92,6 +92,8 @@
   services.displayManager.defaultSession = "plasma";
   hardware.graphics.enable = true;
   services.xserver.enable = false;
+
+  networking.hostName = "ruioliveira-desktop";
 
   # Nvidia
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -144,7 +146,6 @@
   networking.networkmanager.plugins = with pkgs; [
     networkmanager-openvpn
   ];
-  networking.hostName = "ruioliveira-desktop";
   networking.firewall.enable = true;
 
   security.rtkit.enable = true;
@@ -161,6 +162,8 @@
     enableAskPassword = true;
     askPassword = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
   };
+
+  home-manager.backupFileExtension = "backup";
 
   environment.sessionVariables.SSH_ASKPASS_REQUIRE = "prefer";
 

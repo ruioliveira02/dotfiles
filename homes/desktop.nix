@@ -1,6 +1,4 @@
 
-{ pkgs, homeColor, ... }:
-
 {
   home.username = "ruioliveira";
   home.homeDirectory = "/home/ruioliveira";

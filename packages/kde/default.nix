@@ -53,6 +53,9 @@
     kdePackages.breeze
     kdePackages.plasma-integration
     kdePackages.kde-cli-tools
+    kdePackages.kio-extras
+    kdePackages.kio
+    kdePackages.kio-fuse
   ];
 
   home.file.".face.icon".source = ./pictures/me.jpg;

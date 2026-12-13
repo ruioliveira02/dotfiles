@@ -6,6 +6,7 @@
     ../packages/ssh.nix
     ../packages/autenticacao_gov.nix
     ../packages/firefox.nix
+    ../packages/fonts.nix
   ];
 
   home.packages = with pkgs; [
@@ -15,7 +16,11 @@
     mattermost-desktop
     thunderbird
     slack
-    discord
+    (discord.override {
+      commandLineArgs = [
+        "--force-device-scale-factor=1"
+      ];
+    })
 
     # Productivity / Generic
     libreoffice-qt
