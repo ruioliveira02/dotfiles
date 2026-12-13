@@ -4,6 +4,7 @@
   imports = [
     ./common.nix
     ./common-graphical.nix
+    ../packages/kde
   ];
 
   home.stateVersion = "26.05";

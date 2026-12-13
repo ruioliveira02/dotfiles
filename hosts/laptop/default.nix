@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   nixpkgs.config.allowUnfree = true;
@@ -11,44 +11,42 @@
     ./hardware-configuration.nix
   ];
 
-  boot.loader.systemd-boot.enable = true;
-
-  #boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
-  #boot.lanzaboote = {
-  #   enable = true;
-  #   pkiBundle = "/var/lib/sbctl";
+  boot.lanzaboote = {
+     enable = true;
+     pkiBundle = "/var/lib/sbctl";
 
-  #   configurationLimit = 4;
+     configurationLimit = 4;
 
-  #   measuredBoot = {
-  #     enable = true;
-  #     pcrs = [ 0 4 7 ];
+     measuredBoot = {
+       enable = true;
+       pcrs = [ 0 4 7 ];
 
-  #     autoCryptenroll = {
-  #       enable = true;
-  #       device = "/dev/disk/by-uuid/649edc04-6f94-45ac-8c25-fc663274dcad";
-  #       autoReboot = false;
-  #     };
-  #   };
-  #};
-  #boot.initrd.systemd.enable = true;
-  #boot.initrd.systemd.tpm2.enable = true;
+       autoCryptenroll = {
+         enable = true;
+         device = "/dev/disk/by-uuid/e7576090-f2b4-4fdb-84b9-3659ba0ce4ed";
+         autoReboot = false;
+       };
+     };
+  };
+  boot.initrd.systemd.enable = true;
+  boot.initrd.systemd.tpm2.enable = true;
 
-  #boot.kernelParams = [
-  #  "quiet"
-  #  "splash"
-  #  "rd.udev.log_level=3"
-  #  "rd.systemd.show_status=auto"
-  #];
+  boot.kernelParams = [
+    "quiet"
+    "splash"
+    "rd.udev.log_level=3"
+    "rd.systemd.show_status=auto"
+  ];
 
-  #boot.initrd.verbose = false;
-  #boot.consoleLogLevel = 3;
+  boot.initrd.verbose = false;
+  boot.consoleLogLevel = 3;
 
-  #boot.plymouth = {
-  #  enable = true;
-  #  theme = "bgrt";
-  #};
+  boot.plymouth = {
+    enable = true;
+    theme = "bgrt";
+  };
 
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
@@ -130,6 +128,15 @@
     nix-direnv
   ];
 
+  # Fingerprint reader
+  services.fprintd = {
+    enable = true;
+    tod = {
+      enable = true;
+      driver = pkgs.libfprint-2-tod1-goodix-550a;
+    };
+  };
+
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
@@ -160,7 +167,11 @@
 
   environment.sessionVariables.SSH_ASKPASS_REQUIRE = "prefer";
 
-  security.pam.services.sddm.kwallet.enable = true;
+  security.pam.services = {
+    sddm.kwallet.enable = true;
+    sudo.fprintAuth = true;
+    polkit-1.fprintAuth = true;
+  };
 
   system.stateVersion = "26.05";
 }
