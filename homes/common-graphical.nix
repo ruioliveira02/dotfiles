@@ -9,6 +9,7 @@
     ../packages/fonts.nix
   ];
 
+
   home.packages = with pkgs; [
     maple-mono.NF-unhinted
 

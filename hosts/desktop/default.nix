@@ -30,7 +30,6 @@
        };
      };
   };
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.tpm2.enable = true;
 
   boot.kernelParams = [
@@ -40,7 +39,6 @@
     "rd.systemd.show_status=auto"
   ];
 
-  boot.initrd.verbose = false;
   boot.consoleLogLevel = 3;
 
   boot.plymouth = {
@@ -95,11 +93,13 @@
 
   networking.hostName = "ruioliveira-desktop";
 
+  services.onedrive.enable = true;
+
   # Nvidia
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
     modesetting.enable = true;
-    powerManagement.enable = false;
+    powerManagement.enable = true;
     powerManagement.finegrained = false;
 
     open = false;
@@ -169,5 +169,5 @@
 
   security.pam.services.sddm.kwallet.enable = true;
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

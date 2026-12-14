@@ -56,6 +56,9 @@
     kdePackages.kio-extras
     kdePackages.kio
     kdePackages.kio-fuse
+    kdePackages.kaccounts-integration
+    kdePackages.kaccounts-providers
+    kdePackages.kio-gdrive
   ];
 
   home.file.".face.icon".source = ./pictures/me.jpg;
