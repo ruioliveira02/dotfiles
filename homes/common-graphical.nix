@@ -33,5 +33,7 @@
     obsidian
 
     home-manager
+
+    spotify
   ];
 }

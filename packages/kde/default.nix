@@ -59,6 +59,7 @@
     kdePackages.kaccounts-integration
     kdePackages.kaccounts-providers
     kdePackages.kio-gdrive
+    kdePackages.bluedevil
   ];
 
   home.file.".face.icon".source = ./pictures/me.jpg;

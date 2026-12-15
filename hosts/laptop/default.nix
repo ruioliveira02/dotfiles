@@ -30,7 +30,6 @@
        };
      };
   };
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.tpm2.enable = true;
 
   boot.kernelParams = [
@@ -40,7 +39,8 @@
     "rd.systemd.show_status=auto"
   ];
 
-  boot.initrd.verbose = false;
+  services.onedrive.enable = true;
+
   boot.consoleLogLevel = 3;
 
   boot.plymouth = {
@@ -50,6 +50,7 @@
 
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
+  security.pam.services.login.fprintAuth = false;
 
    # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
@@ -74,6 +75,13 @@
      font = "Lat2-Terminus16";
      useXkbConfig = true; 
   };
+
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
+  services.blueman.enable = true;
 
   services.printing.enable = true;
 
