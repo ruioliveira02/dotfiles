@@ -68,5 +68,9 @@
     yq
     fd
     ncdu
+
+    # Development tools nice-to-haves
+    python3
+    ghc
   ];
 }
